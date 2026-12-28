@@ -22,7 +22,7 @@ class Verif(HTMLParser):
 v = Verif(); v.feed(h); assert not v.pile, v.pile
 
 total = 0
-for s in ("monde", "france", "sport", "medecine", "culture"):
+for s in ("monde", "france", "economie", "sport", "medecine", "culture"):
     m = re.search(rf'<section id="{s}">.*?</section>', h, re.S)
     assert m, f"section absente : {s}"
     t = re.sub(r'<p class="src">.*?</p>|<svg.*?</svg>', " ", m[0], flags=re.S)
